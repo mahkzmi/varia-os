@@ -348,7 +348,7 @@ For task_type autonomous_cycle, use the supplied business_state as the source of
                 "companies_tracked": len(company_rows),
                 "leads_total": len(pipeline_rows),
                 "leads_by_stage": stage_counts,
-                "qualified_leads": sum(1 for row in pipeline_rows if row.get("stage") in {"qualified", "contacted", "replied", "meeting", "proposal", "pilot"}),
+                "qualified_leads": sum(1 for row in pipeline_rows if row.get("stage") == "qualified"),
                 "won_leads": sum(1 for row in pipeline_rows if row.get("stage") == "won"),
                 "contacts_total": len(contact_rows),
                 "contacts_with_email": sum(1 for row in contact_rows if row.get("email")),
@@ -370,7 +370,7 @@ For task_type autonomous_cycle, use the supplied business_state as the source of
                 "title": task.get("title"), "description": task.get("description"),
                 "payload": task.get("payload") or {},
                 "brand_context": {
-                    "studio": "Varia Studio is an independent AI studio for agriculture, building digital tools for modern agriculture.",
+                    "studio": "Varia Studio is a founder-led applied agricultural technology studio. Its initial offer is a bounded agricultural-data readiness and technical-feasibility assessment; do not imply unvalidated products are production-ready.",
                     "products": {
                         "Varia Vision": "Computer-vision prototype for weed/crop detection in aerial imagery; internal evaluation is not field validation or a performance guarantee.",
                         "Varia Carbon": "ML prototype for soil organic carbon estimation; no claim of commercial validation or deployment.",
