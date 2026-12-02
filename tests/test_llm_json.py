@@ -8,16 +8,23 @@ class ParseLlmJsonTests(unittest.TestCase):
         self.assertEqual(parse_llm_json('{"summary":"ok","sections":[]}'), {"summary": "ok", "sections": []})
 
     def test_markdown_fenced_json(self):
-        self.assertEqual(parse_llm_json('\\x60\\x60\\x60json\\n{"summary":"ok"}\\n\\x60\\x60\\x60'), {"summary": "ok"})
+        fence = chr(96) * 3
+        raw = f"{fence}json\n{{\"summary\":\"ok\"}}\n{fence}"
+        self.assertEqual(parse_llm_json(raw), {"summary": "ok"})
 
     def test_preface_and_trailing_text(self):
-        self.assertEqual(parse_llm_json('Here is the result:\\n{"summary":"ok"}\\nDone.'), {"summary": "ok"})
+        raw = 'Here is the result:\n{"summary":"ok"}\nDone.'
+        self.assertEqual(parse_llm_json(raw), {"summary": "ok"})
 
     def test_content_blocks(self):
-        self.assertEqual(parse_llm_json([{"type":"text","text":'{"summary":'}, {"type":"text","text":'"ok"}'}]), {"summary": "ok"})
+        raw = [{"type": "text", "text": '{"summary":'}, {"type": "text", "text": '"ok"}'}]
+        self.assertEqual(parse_llm_json(raw), {"summary": "ok"})
 
     def test_braces_inside_string(self):
         self.assertEqual(parse_llm_json('{"summary":"contains { brace }"}'), {"summary": "contains { brace }"})
+
+    def test_utf8_bom(self):
+        self.assertEqual(parse_llm_json('\ufeff{"summary":"ok"}'), {"summary": "ok"})
 
     def test_empty_or_invalid_response_fails(self):
         for raw in ("", "not json", None, "[]"):
