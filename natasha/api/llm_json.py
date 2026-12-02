@@ -58,13 +58,13 @@ def _first_json_object(text: str) -> dict[str, Any]:
 
 def parse_llm_json(raw: Any) -> dict[str, Any]:
     """Parse a JSON object from plain, fenced, or lightly prefaced model output."""
-    text = _content_text(raw).strip().lstrip("\\ufeff")
+    text = _content_text(raw).strip().lstrip("\ufeff")
     if not text:
         raise ValueError("LLM response content is empty")
 
     fence = chr(96) * 3
     if text.startswith(fence):
-        first_newline = text.find("\\n")
+        first_newline = text.find("\n")
         if first_newline != -1:
             text = text[first_newline + 1:]
         if text.rstrip().endswith(fence):
