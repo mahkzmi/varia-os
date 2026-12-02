@@ -1,0 +1,29 @@
+name: Natasha API parser tests
+
+on:
+  pull_request:
+    paths:
+      - "natasha/api/**"
+      - "tests/**"
+      - ".github/workflows/natasha-api-tests.yml"
+  push:
+    branches:
+      - feat/natasha-sales-engine
+    paths:
+      - "natasha/api/**"
+      - "tests/**"
+      - ".github/workflows/natasha-api-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  parser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run parser tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
